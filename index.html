@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="calculator">
+    <!-- Transfer Type Section -->
+    <section class="card">
+      <label class="card-label">Choose a Transfer type</label>
+      <div class="transfer-type-row">
+        <span class="transfer-type-value" id="transferTypeDisplay">Bank Account Transfers</span>
+        <div class="dropdown-wrapper">
+          <button type="button" class="btn-change-type" id="changeTypeBtn" aria-haspopup="listbox" aria-expanded="false">
+            Change type
+          </button>
+          <ul class="dropdown" id="transferTypeDropdown" role="listbox">
+            <li role="option" data-value="Bank Account Transfers">Bank Account Transfers</li>
+            <li role="option" data-value="Mobile Money Transfers">Mobile Money Transfers</li>
+            <li role="option" data-value="Raenest to Raenest Transfers">Raenest to Raenest Transfers</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sending Amount Section -->
+    <section class="card">
+      <label class="card-label" for="sendAmount">How much do you want to send</label>
+      <div class="amount-row">
+        <input type="text" class="amount-input" id="sendAmount" value="1,500" inputmode="decimal" autocomplete="off">
+        <div class="dropdown-wrapper">
+          <button type="button" class="currency-selector" id="sendCurrencyBtn" aria-haspopup="listbox" aria-expanded="false">
+            <span class="currency-flag" id="sendFlag">🇬🇧</span>
+            <span class="currency-code" id="sendCode">GBP</span>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <ul class="dropdown currency-dropdown" id="sendCurrencyDropdown" role="listbox"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Swap Section -->
+    <div class="swap-section">
+      <div class="swap-line"></div>
+      <button type="button" class="btn-swap" id="swapBtn" aria-label="Swap currencies">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 16V4M7 4L3 8M7 4L11 8"/>
+          <path d="M17 8v12M17 20l4-4M17 20l-4-4"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Receiving Amount Section -->
+    <section class="card">
+      <label class="card-label">Your recipient receives</label>
+      <div class="amount-row">
+        <span class="amount-display" id="receiveAmount">€1,799.49</span>
+        <div class="dropdown-wrapper">
+          <button type="button" class="currency-selector" id="receiveCurrencyBtn" aria-haspopup="listbox" aria-expanded="false">
+            <span class="currency-flag" id="receiveFlag">🇪🇺</span>
+            <span class="currency-code" id="receiveCode">EUR</span>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <ul class="dropdown currency-dropdown" id="receiveCurrencyDropdown" role="listbox"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Section -->
+    <section class="card summary-card">
+      <div class="summary-row">
+        <div>
+          <span class="summary-label">Exchange rate</span>
+          <p class="summary-value" id="exchangeRateDisplay">£1 = €1.199660</p>
+        </div>
+        <div class="summary-fee">
+          <span class="summary-label">Our fee</span>
+          <p class="summary-value" id="feeDisplay">£4.00</p>
+        </div>
+      </div>
+      <div class="summary-row">
+        <div>
+          <span class="summary-label">Estimated delivery time</span>
+          <p class="summary-delivery">Should arrive by 9pm, Tomorrow</p>
+        </div>
+      </div>
+      <button type="button" class="btn-primary" id="sendMoneyBtn">Send money now</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
